@@ -1,0 +1,84 @@
+/* Tang 1: bien thiet ke. Khong co selector nao ngoai :root - doi mau toan app
+   chi can sua file nay. */
+
+:root {
+  --bg:            #f6f7f9;
+  --surface:       #ffffff;
+  --surface-2:     #f1f3f6;
+  --surface-hover: #eaedf2;
+  --border:        #dfe3ea;
+  --border-strong: #c6ccd8;
+
+  --text:          #16181d;
+  --text-muted:    #5b6472;
+  --text-faint:    #8a94a4;
+
+  --accent:        #5b53e0;
+  --accent-hover:  #4a42d4;
+  --accent-soft:   #ecebfc;
+  --accent-text:   #ffffff;
+
+  --ok:            #12805c;
+  --ok-soft:       #e0f5ee;
+  --warn:          #9a6200;
+  --warn-soft:     #fdf0d5;
+  --danger:        #c1352b;
+  --danger-hover:  #a92c23;
+  --danger-soft:   #fdeceb;
+  --info:          #1f6bb5;
+  --info-soft:     #e6f0fa;
+
+  --radius-sm: 6px;
+  --radius:    10px;
+  --radius-lg: 16px;
+
+  --shadow-sm: 0 1px 2px rgba(16, 20, 28, .06);
+  --shadow:    0 4px 16px rgba(16, 20, 28, .09);
+  --shadow-lg: 0 16px 48px rgba(16, 20, 28, .18);
+
+  --space-1: 4px;  --space-2: 8px;  --space-3: 12px;
+  --space-4: 16px; --space-5: 24px; --space-6: 32px; --space-8: 48px;
+
+  --font: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+          "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --sidebar-w: 248px;
+  --topbar-h: 60px;
+
+  /* Nguoi bat "giam chuyen dong" trong he dieu hanh se duoc doi thanh 0 o base.css */
+  --t-fast: 120ms;
+  --t:      200ms;
+}
+
+:root[data-theme="dark"] {
+  --bg:            #0e1014;
+  --surface:       #171a21;
+  --surface-2:     #1e222b;
+  --surface-hover: #262b35;
+  --border:        #2b313c;
+  --border-strong: #3d4552;
+
+  --text:          #e8eaee;
+  --text-muted:    #a2abba;
+  --text-faint:    #6f7988;
+
+  --accent:        #8b84f7;
+  --accent-hover:  #9d97f9;
+  --accent-soft:   #23213f;
+  --accent-text:   #12121c;
+
+  --ok:            #4ad2a0;
+  --ok-soft:       #122c25;
+  --warn:          #e0ac4e;
+  --warn-soft:     #2e2517;
+  --danger:        #f27b72;
+  --danger-hover:  #f5938c;
+  --danger-soft:   #331d1c;
+  --info:          #6cb0ee;
+  --info-soft:     #142433;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .4);
+  --shadow:    0 4px 16px rgba(0, 0, 0, .5);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, .6);
+}

@@ -12,6 +12,8 @@ env/
 *.db
 *.sqlite3
 
+uploads/
+
 .pytest_cache/
 .coverage
 htmlcov/

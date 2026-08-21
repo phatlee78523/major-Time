@@ -42,4 +42,5 @@ class TranscriptRead(BaseModel):
     text: str | None
     status: TranscriptStatus
     error_message: str | None
+    has_audio: bool = False
     created_at: datetime

@@ -8,6 +8,10 @@ os.environ["DATABASE_URL"] = f"sqlite:///{_TMP_DIR}/test.db"
 os.environ["ACCESS_TOKEN_EXPIRE_MINUTES"] = "30"
 os.environ["ALLOW_PUBLIC_REGISTRATION"] = "true"
 os.environ["CORS_ORIGINS"] = "*"
+os.environ["UPLOAD_DIR"] = f"{_TMP_DIR}/uploads"
+os.environ["MAX_UPLOAD_MB"] = "1"
+os.environ["WHISPER_BACKEND"] = "none"
+os.environ["SERVE_FRONTEND"] = "false"
 
 import pytest  # noqa: E402
 from fastapi.testclient import TestClient  # noqa: E402

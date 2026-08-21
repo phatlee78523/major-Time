@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7f9">
+  <meta name="description" content="Chuyen giong noi thanh van ban, quan ly tai khoan va lich su theo tung nguoi dung.">
+  <title>Whisper STT</title>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><text y='19' font-size='19'>🎙️</text></svg>">
+
+  <!-- 4 tang CSS, nap dung thu tu: bien -> reset -> khung -> thanh phan -->
+  <link rel="stylesheet" href="/assets/css/tokens.css">
+  <link rel="stylesheet" href="/assets/css/base.css">
+  <link rel="stylesheet" href="/assets/css/layout.css">
+  <link rel="stylesheet" href="/assets/css/components.css">
+
+  <script>
+    // Dat theme truoc khi ve trang de khong loe mau sang mot nhip khi dang o
+    // che do toi. Phai la script dong bo, dat trong <head>.
+    try {
+      var saved = JSON.parse(localStorage.getItem('whisper.theme'));
+      var dark = saved ? saved === 'dark'
+                       : matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.dataset.theme = dark ? 'dark' : 'light';
+    } catch (e) { /* localStorage bi chan - dung mac dinh sang */ }
+  </script>
+</head>
+<body>
+  <div id="root"></div>
+
+  <noscript>
+    <div style="padding:32px;text-align:center">
+      <h1>Can bat JavaScript</h1>
+      <p>Trang nay chay hoan toan phia trinh duyet. Vui long bat JavaScript roi tai lai.</p>
+    </div>
+  </noscript>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

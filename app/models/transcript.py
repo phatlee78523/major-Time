@@ -36,6 +36,8 @@ class Transcript(Base):
     )
 
     filename: Mapped[str] = mapped_column(String(512), nullable=False)
+    # Duong dan file audio tren dia. None = da xoa file hoac chi luu ket qua.
+    audio_path: Mapped[str | None] = mapped_column(String(1024), nullable=True)
     language: Mapped[str | None] = mapped_column(String(16), nullable=True)
     duration_seconds: Mapped[float | None] = mapped_column(Float, nullable=True)
     model_name: Mapped[str | None] = mapped_column(String(64), nullable=True)
@@ -57,6 +59,11 @@ class Transcript(Base):
     )
 
     user: Mapped["User"] = relationship(back_populates="transcripts")
+
+    @property
+    def has_audio(self) -> bool:
+        """Duong dan that khong bao gio ra API - chi bao co phat lai duoc hay khong."""
+        return bool(self.audio_path)
 
     def __repr__(self) -> str:  # pragma: no cover - chi de debug
         return f"<Transcript id={self.id} user_id={self.user_id} status={self.status.value}>"

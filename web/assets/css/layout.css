@@ -1,0 +1,107 @@
+/* Tang 3: khung trang - sidebar, topbar, vung noi dung. */
+
+.app {
+  display: grid;
+  grid-template-columns: var(--sidebar-w) 1fr;
+  grid-template-rows: var(--topbar-h) 1fr;
+  grid-template-areas: "sidebar topbar" "sidebar main";
+  min-height: 100vh;
+}
+
+/* ---- Sidebar ---- */
+.sidebar {
+  grid-area: sidebar;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+  display: flex; flex-direction: column;
+  position: sticky; top: 0; height: 100vh;
+  z-index: 30;
+}
+
+.brand {
+  display: flex; align-items: center; gap: var(--space-3);
+  height: var(--topbar-h); padding: 0 var(--space-5);
+  border-bottom: 1px solid var(--border);
+  font-weight: 660; letter-spacing: -.01em; flex-shrink: 0;
+}
+.brand-mark {
+  width: 30px; height: 30px; border-radius: 9px; flex-shrink: 0;
+  background: linear-gradient(140deg, var(--accent), #b06cf0);
+  display: grid; place-items: center; color: #fff;
+}
+
+.nav { padding: var(--space-4) var(--space-3); display: grid; gap: 2px; overflow-y: auto; }
+.nav-label {
+  padding: var(--space-4) var(--space-3) var(--space-2);
+  font-size: .72rem; font-weight: 640; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--text-faint);
+}
+.nav-item {
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: 9px var(--space-3); border-radius: var(--radius);
+  color: var(--text-muted); font-weight: 520; width: 100%; text-align: left;
+  transition: background var(--t-fast), color var(--t-fast);
+}
+.nav-item:hover { background: var(--surface-hover); color: var(--text); text-decoration: none; }
+.nav-item[aria-current="page"] { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+.nav-item svg { flex-shrink: 0; }
+
+.sidebar-foot { margin-top: auto; padding: var(--space-3); border-top: 1px solid var(--border); }
+
+/* ---- Topbar ---- */
+.topbar {
+  grid-area: topbar;
+  display: flex; align-items: center; gap: var(--space-3);
+  padding: 0 var(--space-5);
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+  position: sticky; top: 0; z-index: 20;
+}
+.topbar h1 { font-size: 1.05rem; font-weight: 620; }
+.topbar-actions { margin-left: auto; display: flex; align-items: center; gap: var(--space-2); }
+.menu-toggle { display: none; }
+
+/* ---- Main ---- */
+.main { grid-area: main; padding: var(--space-5); min-width: 0; }
+.container { max-width: 1080px; margin: 0 auto; display: grid; gap: var(--space-5); }
+.container-narrow { max-width: 680px; }
+
+.page-head { display: flex; align-items: flex-start; gap: var(--space-4); flex-wrap: wrap; }
+.page-head > div:first-child { flex: 1; min-width: 220px; }
+.page-head p { color: var(--text-muted); font-size: .925rem; margin-top: 2px; }
+
+.grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--space-4); }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--space-4); }
+.row { display: flex; align-items: center; gap: var(--space-3); flex-wrap: wrap; }
+.row-tight { display: flex; align-items: center; gap: var(--space-2); }
+.spacer { flex: 1; }
+
+/* ---- Man hinh dang nhap ---- */
+.auth-screen {
+  min-height: 100vh; display: grid; place-items: center;
+  padding: var(--space-5);
+  background:
+    radial-gradient(900px 460px at 12% -8%, var(--accent-soft), transparent 62%),
+    var(--bg);
+}
+.auth-card { width: 100%; max-width: 412px; display: grid; gap: var(--space-5); }
+.auth-brand { display: flex; align-items: center; gap: var(--space-3); justify-content: center; font-weight: 680; font-size: 1.1rem; }
+
+/* ---- Responsive ---- */
+@media (max-width: 900px) {
+  .app { grid-template-columns: 1fr; grid-template-areas: "topbar" "main"; }
+  .sidebar {
+    position: fixed; inset: 0 auto 0 0; width: min(84vw, var(--sidebar-w));
+    transform: translateX(-100%); transition: transform var(--t);
+    box-shadow: var(--shadow-lg);
+  }
+  .sidebar[data-open="true"] { transform: none; }
+  .menu-toggle { display: inline-flex; }
+  .scrim {
+    position: fixed; inset: 0; background: rgba(0,0,0,.45);
+    z-index: 25; border: none;
+  }
+  .main { padding: var(--space-4); }
+  .grid-2, .grid-3 { grid-template-columns: 1fr; }
+}

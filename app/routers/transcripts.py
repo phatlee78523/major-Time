@@ -1,8 +1,11 @@
 """Lich su transcript. User chi thay ban ghi cua minh, admin thay tat ca."""
 
+import mimetypes
+from pathlib import Path
 from typing import Annotated
 
 from fastapi import APIRouter, HTTPException, Query, status
+from fastapi.responses import FileResponse
 from sqlalchemy import func, or_, select
 
 from app.core.deps import CurrentUser, DbSession
@@ -10,6 +13,7 @@ from app.models.transcript import Transcript, TranscriptStatus
 from app.models.user import UserRole
 from app.schemas.common import Page
 from app.schemas.transcript import TranscriptCreate, TranscriptRead, TranscriptUpdate
+from app.services import storage
 
 router = APIRouter(prefix="/api/transcripts", tags=["transcripts"])
 
@@ -115,10 +119,31 @@ def update_transcript(
     return transcript
 
 
+@router.get("/{transcript_id}/audio")
+def get_transcript_audio(
+    transcript_id: int, current_user: CurrentUser, db: DbSession
+) -> FileResponse:
+    """Phat lai file goc de doi chieu voi ban ghi."""
+    transcript = _get_visible_or_404(db, transcript_id, current_user)
+    if not transcript.audio_path or not Path(transcript.audio_path).is_file():
+        raise HTTPException(
+            status_code=status.HTTP_404_NOT_FOUND,
+            detail="File audio khong con tren may chu.",
+        )
+    media_type = mimetypes.guess_type(transcript.audio_path)[0] or "application/octet-stream"
+    return FileResponse(
+        transcript.audio_path, media_type=media_type, filename=transcript.filename
+    )
+
+
 @router.delete("/{transcript_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_transcript(
     transcript_id: int, current_user: CurrentUser, db: DbSession
 ) -> None:
     transcript = _get_visible_or_404(db, transcript_id, current_user)
+    audio_path = transcript.audio_path
     db.delete(transcript)
     db.commit()
+    # Xoa file sau khi commit: DB moi la nguon su that, file mo coi it hai hon
+    # la ban ghi tro toi file da bien mat.
+    storage.delete_audio(audio_path)

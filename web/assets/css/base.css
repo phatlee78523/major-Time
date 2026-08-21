@@ -1,0 +1,73 @@
+/* Tang 2: reset + kieu chu co ban. */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body, h1, h2, h3, h4, p, figure, blockquote, dl, dd, ol, ul {
+  margin: 0; padding: 0;
+}
+ol, ul { list-style: none; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  min-height: 100vh;
+  font-family: var(--font);
+  font-size: 15px;
+  line-height: 1.55;
+  color: var(--text);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+}
+
+img, svg, video, audio { max-width: 100%; display: block; }
+audio { width: 100%; }
+
+/* Bat buoc phai co !important: cac component dat display (vd .btn dung
+   inline-flex) se de bep thuoc tinh `hidden`, khien phan tu an van hien ra. */
+[hidden] { display: none !important; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+button { background: none; border: none; cursor: pointer; }
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1 { font-size: 1.55rem; font-weight: 650; letter-spacing: -.02em; }
+h2 { font-size: 1.15rem; font-weight: 620; letter-spacing: -.01em; }
+h3 { font-size: 1rem;    font-weight: 600; }
+
+code, pre, .mono { font-family: var(--font-mono); font-size: .875em; }
+
+/* Chi hien vien focus khi di ban phim, khong hien khi bam chuot. */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: var(--radius-sm);
+}
+:focus:not(:focus-visible) { outline: none; }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.muted { color: var(--text-muted); }
+.faint { color: var(--text-faint); font-size: .875rem; }
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.clamp-2 {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical;
+  line-clamp: 2; overflow: hidden;
+}
+
+::selection { background: var(--accent-soft); color: var(--text); }
+
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms; --t: 0ms; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

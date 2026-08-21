@@ -21,11 +21,33 @@ class Settings(BaseSettings):
     cors_origins: str = "*"
     allow_public_registration: bool = True
 
+    # --- Upload ---
+    upload_dir: str = "./uploads"
+    max_upload_mb: int = 200
+    keep_audio_files: bool = True
+
+    # --- Whisper ---
+    # auto = thu faster-whisper truoc, roi den openai-whisper. none = tat han.
+    whisper_backend: str = "auto"
+    whisper_model: str = "base"
+    whisper_device: str = "cpu"
+    whisper_compute_type: str = "int8"
+    # So file duoc giai ma dong thoi. Whisper an CPU rat nang, de cao se lam
+    # ca may nghen chu khong nhanh hon.
+    transcription_workers: int = 1
+
+    # --- Frontend ---
+    serve_frontend: bool = True
+
     @property
     def cors_origin_list(self) -> list[str]:
         if self.cors_origins.strip() == "*":
             return ["*"]
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
+
+    @property
+    def max_upload_bytes(self) -> int:
+        return self.max_upload_mb * 1024 * 1024
 
 
 @lru_cache
